@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baho kalkulyatori</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 560px; margin: 40px auto; text-align: center; }
+    .kv { color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Baho kalkulyatori</h1>
+  <p>Bu sahifa CI/CD konveyeri orqali avtomatik joylashtirildi.</p>
+  <input id="ball" type="number" min="0" max="100" placeholder="Ballni kiriting">
+  <button onclick="hisobla()">Hisoblash</button>
+  <h2 id="natija"></h2>
+  <p class="kv">Versiya: <b>COMMIT_SHA</b> | Joylashtirilgan vaqt: <b>VAQT</b></p>
+  <script>
+    function hisobla() {
+      var v = document.getElementById("ball").value;
+      var b = Number(v);
+      var t;
+      if (v === "" || isNaN(b) || b < 0 || b > 100) { t = "Ball 0 dan 100 gacha bo'lsin"; }
+      else if (b >= 86) { t = "Baho: 5 (A'lo)"; }
+      else if (b >= 71) { t = "Baho: 4 (Yaxshi)"; }
+      else if (b >= 56) { t = "Baho: 3 (Qoniqarli)"; }
+      else { t = "Baho: 2 (Qoniqarsiz)"; }
+      document.getElementById("natija").textContent = t;
+    }
+  </script>
+</body>
+</html>
