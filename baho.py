@@ -3,7 +3,7 @@ def baho_hisobla(ball):
     if ball < 0 or ball > 100:
         raise ValueError("Ball 0 dan 100 gacha bo‘lishi kerak")
     if ball >= 86:
-        return 5, "A’lo"
+        return 5, "Alo"
     if ball >= 71:
         return 4, "Yaxshi"
     if ball >= 56:
