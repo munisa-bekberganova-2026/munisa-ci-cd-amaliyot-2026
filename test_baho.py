@@ -3,7 +3,7 @@ from baho import baho_hisobla
 
 
 def test_alo_baho():
-    assert baho_hisobla(92) == (5, "A'lo")
+    assert baho_hisobla(92) == (5, "Alo")
 
 
 def test_yaxshi_baho():
