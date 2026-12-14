@@ -1,0 +1,29 @@
+name: CI-CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testlarni ishga tushirish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Python muhitini sozlash
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kutubxonalarni o'rnatish
+        run: pip install -r requirements.txt
+
+      - name: Testlarni ishga tushirish
+        run: pytest -v
